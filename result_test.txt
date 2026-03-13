@@ -1,0 +1,14 @@
+Test Loss: 0.1363, Test IoU: 0.6821
+
+              precision    recall  f1-score   support
+
+         0.0     0.9897    0.9880    0.9889   1869928
+         1.0     0.8023    0.8258    0.8139    110072
+
+    accuracy                         0.9790   1980000
+   macro avg     0.8960    0.9069    0.9014   1980000
+weighted avg     0.9793    0.9790    0.9791   1980000
+
+Epoch 90/400, Train Loss: 0.1369, Train IoU: 0.6788, Val Loss: 0.1419, Val IoU: 0.6648
+Last epoch: 140
+Early stopping patience: 50
