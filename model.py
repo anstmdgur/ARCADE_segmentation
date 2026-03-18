@@ -42,7 +42,7 @@ class ResnetUnet(nn.Module):
         self.final_upconv = nn.ConvTranspose2d(64, 32, kernel_size=2, stride=2)
         self.final_conv1 = conv_block(32, 32)
         self.final_conv2 = conv_block(32, 32)
-        self.final = nn.Conv2d(32, 27, kernel_size=1, stride=1)
+        self.final = nn.Conv2d(32, 1, kernel_size=1, stride=1)
 
         self.dropout = nn.Dropout2d(p=0.4)
 

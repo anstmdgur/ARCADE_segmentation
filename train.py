@@ -123,10 +123,11 @@ def model_train(dataloader, model, optimizer, device, class_weights=None):
 
         output = model(x_train)
         
-        loss = criterion(output, y_train.unsqueeze(1), class_weights=class_weights) # (B, H, W) -> (B, 1, H, W)
+        # loss = criterion(output, y_train.unsqueeze(1), class_weights=class_weights) # (B, H, W) -> (B, 1, H, W)
+        loss = dice_loss(output,y_train)
         train_loss_sum += loss.item()
 
-        iou = iou_score_multiclass(output, y_train)
+        iou = iou_score(output, y_train)
         iou_sum += iou.item()
 
         
@@ -158,13 +159,16 @@ def model_evaluate(dataloader, model, device, mode='validation', class_weights=N
             x_train = x_train.repeat(1, 3, 1, 1)
 
             output = model(x_train)
-            loss = criterion(output, y_train.unsqueeze(1), class_weights=class_weights) # (B, H, W) -> (B, 1, H, W)
+            # loss = criterion(output, y_train.unsqueeze(1), class_weights=class_weights) # (B, H, W) -> (B, 1, H, W)
+            loss = dice_loss(output,y_train)
             eval_loss_sum += loss.item()
 
-            iou = iou_score_multiclass(output, y_train)
+            iou = iou_score(output, y_train)
             iou_sum += iou.item()
             if mode == 'test':
-                output = torch.argmax(output, dim=1)
+                output = torch.sigmoid(output)
+                output = (output > 0.5).float() # 0.5 이상은 1, 미만은 0으로 변환
+                output = output.squeeze(1)
                 
                 test_predictions.extend(output.cpu().numpy())
                 test_labels.extend(y_train.cpu().numpy())
@@ -180,20 +184,20 @@ def model_evaluate(dataloader, model, device, mode='validation', class_weights=N
             axes[0].imshow(image, cmap='gray', vmin=0, vmax=1)
             axes[0].set_title(f'Image {image.shape}')
 
-            axes[1].imshow(pred, cmap='nipy_spectral', vmin=0, vmax=26)
+            axes[1].imshow(pred, cmap='gray', vmin=0, vmax=1)
             axes[1].set_title(f'Mask {pred.shape}')
 
-            axes[2].imshow(label, cmap='nipy_spectral', vmin=0, vmax=26)
+            axes[2].imshow(label, cmap='gray', vmin=0, vmax=1)
             axes[2].set_title(f'Ground Truth {label.shape}')
 
-            plt.savefig(f'./CAG_segmentation/multiclass_test_result/test_result_{i}.png', bbox_inches='tight')
+            plt.savefig(f'./CAG_segmentation/stenosis_test_result/test_result_{i}.png', bbox_inches='tight')
             plt.close(fig)
             i+=1
 
         test_labels = np.array(test_labels).flatten()
         test_predictions = np.array(test_predictions).flatten()
         report = classification_report(test_labels, test_predictions, digits=4)
-        with open(f"./CAG_segmentation/result_ARCADE_multiclass.txt", "a", encoding="utf-8") as f:
+        with open(f"./CAG_segmentation/result_stenosis.txt", "a", encoding="utf-8") as f:
             f.write(report)
     avg_loss = eval_loss_sum / len(dataloader)
     avg_iou = iou_sum / len(dataloader)
@@ -215,7 +219,7 @@ class EarlyStopping():
     def save_checkpoint(self, val_loss, model):
         if self.verbose :
             print(f"Validation loss decreased to {val_loss}. save model\n")
-            path = f'./CAG_segmentation/checkpoint_multiclass.pt'
+            path = f'./CAG_segmentation/checkpoint_stenosis.pt'
             torch.save(model.state_dict(),path)
             self.val_loss_min = val_loss
 

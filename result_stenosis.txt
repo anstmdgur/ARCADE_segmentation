@@ -1,1 +1,12 @@
-Epoch 31/400, Train Loss: 0.4807, Train IoU: 0.2861, Val Loss: 0.4803, Val IoU: 0.2887
+Epoch 108/400, Train Loss: 0.5426, Train IoU: 0.3228, Val Loss: 0.5147, Val IoU: 0.3434
+
+              precision    recall  f1-score   support
+
+           0     0.9957    0.9932    0.9944  77875152
+           1     0.4485    0.5619    0.4988    768048
+
+    accuracy                         0.9890  78643200
+   macro avg     0.7221    0.7775    0.7466  78643200
+weighted avg     0.9903    0.9890    0.9896  78643200
+
+Test Loss: 0.5289, Test IoU: 0.3324
