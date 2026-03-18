@@ -143,10 +143,10 @@ class ARCADE_train_dataset(Dataset):
             image = augmented['image']
             mask = augmented['mask']
         
-        mask = mask / 255.0
+        # mask = mask / 255.0
         
         image_tensor = torch.from_numpy(image).float().unsqueeze(0)  # (1, H, W)
-        mask_tensor = torch.from_numpy(mask).float().unsqueeze(0)    # (1, H, W)
+        mask_tensor = torch.from_numpy(mask).long().unsqueeze(0)    # (1, H, W)
         
         return image_tensor, mask_tensor
     
@@ -174,10 +174,10 @@ class ARCADE_val_dataset(Dataset):
             image = augmented['image']
             mask = augmented['mask']
         
-        mask = mask / 255.0
+        # mask = mask / 255.0
         
         image_tensor = torch.from_numpy(image).float().unsqueeze(0)  # (1, H, W)
-        mask_tensor = torch.from_numpy(mask).float().unsqueeze(0)    # (1, H, W)
+        mask_tensor = torch.from_numpy(mask).long().unsqueeze(0)    # (1, H, W)
         
         return image_tensor, mask_tensor
     
@@ -205,10 +205,10 @@ class ARCADE_test_dataset(Dataset):
             image = augmented['image']
             mask = augmented['mask']
         
-        mask = mask / 255.0
+        # mask = mask / 255.0
         
         image_tensor = torch.from_numpy(image).float().unsqueeze(0)  # (1, H, W)
-        mask_tensor = torch.from_numpy(mask).float().unsqueeze(0)    # (1, H, W)
+        mask_tensor = torch.from_numpy(mask).long().unsqueeze(0)    # (1, H, W)
         
         return image_tensor, mask_tensor
     

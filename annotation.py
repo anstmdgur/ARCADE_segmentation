@@ -42,7 +42,7 @@ def convert_json_to_masks(json_path, output_dir):
 
 # --- 실제 실행 부분 ---
 # 실제 ARCADE 데이터셋의 경로에 맞게 수정해 주세요.
-json_annotation_path = "./data/ARCADE/syntax/test/annotations/test.json" 
-mask_output_folder = "./data/ARCADE/syntax/test/masks/" # 마스크가 저장될 새 폴더
+json_annotation_path = "./data/ARCADE/stenosis/val/annotations/val.json" 
+mask_output_folder = "./data/ARCADE/stenosis/val/masks/" # 마스크가 저장될 새 폴더
 
 convert_json_to_masks(json_annotation_path, mask_output_folder)

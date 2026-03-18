@@ -1,0 +1,1 @@
+Epoch 31/400, Train Loss: 0.4807, Train IoU: 0.2861, Val Loss: 0.4803, Val IoU: 0.2887

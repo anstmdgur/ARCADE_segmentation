@@ -9,13 +9,4 @@ Epoch 1/400, Train Loss: 0.1240, Train IoU: 0.7596, Val Loss: 0.1541, Val IoU: 0
 weighted avg     0.9840    0.9845    0.9842  78643200
 
 Test Loss: 0.2008, Test IoU: 0.6434
-              precision    recall  f1-score   support
 
-         0.0     0.9905    0.9934    0.9920  75749375
-         1.0     0.8138    0.7517    0.7815   2893825
-
-    accuracy                         0.9845  78643200
-   macro avg     0.9022    0.8726    0.8868  78643200
-weighted avg     0.9840    0.9845    0.9842  78643200
-
-Test Loss: 0.2008, Test IoU: 0.6434
